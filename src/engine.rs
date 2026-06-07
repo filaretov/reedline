@@ -763,6 +763,7 @@ impl Reedline {
     /// Returns a [`std::io::Result`] in which the `Err` type is [`std::io::Result`]
     /// and the `Ok` variant wraps a [`Signal`] which handles user inputs.
     pub fn read_line(&mut self, prompt: &dyn Prompt) -> Result<Signal> {
+        dbg!("LOL");
         terminal::enable_raw_mode()?;
         self.bracketed_paste.enter();
         self.kitty_protocol.enter();
@@ -787,6 +788,7 @@ impl Reedline {
 
     /// Writes `msg` to the terminal with a following carriage return and newline
     fn print_line(&mut self, msg: &str) -> Result<()> {
+        dbg!("LMAO");
         self.painter.paint_line(msg)
     }
 
@@ -909,6 +911,7 @@ impl Reedline {
                 if events.len() > EVENTS_THRESHOLD
                     || events.iter().any(|e| matches!(e, Event::Resize(_, _)))
                 {
+                    dbg!("many events");
                     while !completed(&events) && event::poll(POLL_WAIT)? {
                         events.push(crossterm::event::read()?);
                     }
@@ -969,6 +972,7 @@ impl Reedline {
                 }
             }
             if need_repaint {
+                print!("this was a repaint!");
                 self.repaint(prompt)?;
             }
         }
